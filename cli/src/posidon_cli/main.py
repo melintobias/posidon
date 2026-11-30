@@ -16,8 +16,8 @@ from .options import DEFAULT_CLI_OPTIONS
 from .options import OUTPUT_DIR_OPTION
 from .options import OutputFormat
 from .options import ThumbnailFormat
+from .pipeline import DeliveryStage
 from .pipeline import IntakeStage
-from .pipeline import MovingStage
 from .pipeline import PipelineStage
 from .pipeline.retrieval import RetrievalStage
 from .pipeline.tagging import TaggingStage
@@ -31,7 +31,7 @@ stages: list[type[PipelineStage]] = [
     IntakeStage,
     RetrievalStage,
     TaggingStage,
-    MovingStage,
+    DeliveryStage,
 ]
 """Ordered pipeline stages run by the command-line application."""
 
