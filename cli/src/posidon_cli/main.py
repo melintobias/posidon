@@ -19,8 +19,8 @@ from .options import ThumbnailFormat
 from .pipeline import DeliveryStage
 from .pipeline import IntakeStage
 from .pipeline import PipelineStage
-from .pipeline.retrieval import RetrievalStage
-from .pipeline.tagging import TaggingStage
+from .pipeline import RetrievalStage
+from .pipeline import TaggingStage
 from .pipeline.types import PipelineSharedStorage
 from .pipeline.types import StageOrchestrator
 
