@@ -66,10 +66,27 @@ install the Python dependencies before running the hooks.
 
 Posidon uses [pytest](https://docs.pytest.org/) to test the CLI and core
 workspace members. Each member keeps its tests in its own `tests` directory.
+The root `tests` directory holds tests for repository tooling, such as the
+canary tests that prove Tach still enforces the import boundaries.
 
 ```sh
 uv run pytest
 ```
+
+## Checking import boundaries
+
+[Tach](https://docs.gauge.sh/) checks the
+[import boundaries](docs/core/README.md#import-boundaries) in `tach.toml`. The
+prek hooks run both checks, and you can run them yourself:
+
+```sh
+uv run tach check
+uv run tach check-external
+```
+
+When a check fails, fix the import. Tach's messages suggest running `tach sync`
+or adding packages to `external.exclude`, but both loosen the rules instead of
+fixing the import.
 
 ## Continuous integration
 
