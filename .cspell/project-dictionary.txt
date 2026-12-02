@@ -12,6 +12,7 @@ BLE
 bsddb
 capfd
 caplog
+capsys
 charliermarsh
 cls
 ctx
@@ -63,6 +64,7 @@ pyz
 rgx
 RSE
 RUF
+sed
 shardulm
 SLF
 startable
