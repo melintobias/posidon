@@ -88,6 +88,27 @@ When a check fails, fix the import. Tach's messages suggest running `tach sync`
 or adding packages to `external.exclude`, but both loosen the rules instead of
 fixing the import.
 
+## Working with coding agents
+
+The repository configures two hooks for Claude Code (`.claude/settings.json`)
+and Codex (`.codex/hooks.json`). The scripts live in `.agents/hooks/`:
+
+- `gate.py` runs before each file edit and shell command. It looks for calls
+  that can loosen a check, such as editing `tach.toml`, adding a suppression
+  comment, or skipping the prek hooks. Claude Code then asks you to approve the
+  call. A Codex hook can't ask, so it denies the call and tells the agent to ask
+  you. Make the change yourself if you agree with it.
+- `stop.py` runs both Tach checks when the agent tries to finish. If one fails,
+  the agent gets Tach's report and has to continue. The hook blocks only once
+  per turn, so the agent can still stop and ask you about a violation that it
+  can't fix.
+
+The gate matches text patterns, so it can flag a harmless command and miss an
+unusual one. CI and review remain the final check.
+
+Codex runs a project's hooks only after you trust them. Run `/hooks` in Codex to
+review and trust them, and do it again whenever `.codex/hooks.json` changes.
+
 ## Continuous integration
 
 GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on every pull

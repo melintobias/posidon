@@ -71,11 +71,17 @@
   - skipping hooks with `SKIP=` or `--no-verify`;
   - editing `tach.toml`, `prek.toml`, the CI workflow, or a package's declared
     dependencies;
+  - editing the agent hooks in `.agents/hooks/` or the harness settings that
+    run them;
   - running `tach sync` or adding packages to Tach's `external.exclude`.
 - Adding real words to the cspell dictionary is fine.
 - When a fix needs a boundary or check change, stop and ask the user. An
   approved exception names its tracking issue, for example
   `# tach-ignore(#11: <reason>)`.
+- Hooks in `.agents/hooks/` back these rules up in Claude Code and Codex. A call
+  that passes the hooks can still need approval. Don't rephrase a call to get
+  past them. See
+  [the contributing guide](CONTRIBUTING.md#working-with-coding-agents).
 
 ## Agent skills
 
