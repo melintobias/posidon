@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.0
 
       # Uses the pnpm version from `packageManager` in package.json.
       - name: Install pnpm
@@ -34,6 +34,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+
+      # Without FFmpeg, the thumbnail conversion tests skip themselves.
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install --yes ffmpeg
 
       - name: Install Python dependencies
         run: uv sync --all-packages --locked
