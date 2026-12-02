@@ -59,6 +59,9 @@ prek install --hook-type commit-msg --overwrite
 > uvx prek install --hook-type commit-msg --overwrite
 > ```
 
+The Pyright hook type-checks against the `.venv` environment from step 1, so
+install the Python dependencies before running the hooks.
+
 ## Running tests
 
 Posidon uses [pytest](https://docs.pytest.org/) to test the CLI and core
