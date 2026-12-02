@@ -35,6 +35,10 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      # Without FFmpeg, the thumbnail conversion tests skip themselves.
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install --yes ffmpeg
+
       - name: Install Python dependencies
         run: uv sync --all-packages --locked
 
