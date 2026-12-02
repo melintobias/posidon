@@ -45,3 +45,22 @@ name = "prettier"
 entry = "pnpm dlx pretty-quick --no-restage --staged"
 language = "system"
 files = "\\.(css|scss|htm|html|js|jsx|ts|tsx|json|yml|yaml|md)$"
+
+# Tach reads the installed packages' metadata, so both import-boundary hooks run
+# in the project environment instead of an isolated one. They check the whole
+# import graph whenever Python code, `tach.toml`, or a `pyproject.toml` changes.
+[[repos.hooks]]
+id = "tach-check"
+name = "tach check"
+entry = "uv run tach check"
+language = "system"
+pass_filenames = false
+files = "(\\.py|tach\\.toml|pyproject\\.toml)$"
+
+[[repos.hooks]]
+id = "tach-check-external"
+name = "tach check-external"
+entry = "uv run tach check-external"
+language = "system"
+pass_filenames = false
+files = "(\\.py|tach\\.toml|pyproject\\.toml)$"

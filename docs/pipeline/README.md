@@ -13,7 +13,7 @@ The CLI's `--output-format` option controls audio conversion and selects the
 it by default. `RetrievalStage` produces the audio, a metadata file, and a
 thumbnail. `TaggingStage` logs invalid metadata and skips tagging that track.
 For valid metadata, it applies tags and artwork with the selected writer and
-stores the metadata on the track after the write succeeds. `MovingStage` then
+stores the metadata on the track after the write succeeds. `DeliveryStage` then
 moves the media file into the output directory and clears its temporary path.
 
 The CLI's `--tag-version` option chooses the metadata tag version that the

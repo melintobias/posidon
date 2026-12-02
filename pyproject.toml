@@ -106,9 +106,24 @@ order-by-type = false
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.pyright]
+# Resolve imports from the workspace environment that `uv sync` creates, so the
+# isolated prek hook checks against the installed packages.
+venvPath = "."
+venv = ".venv"
+# The hook's own interpreter is older than Posidon's, so pin the language
+# version to match `.python-version` and `requires-python`.
+pythonVersion = "3.14"
+
 [dependency-groups]
-dev = ["prek>=0.3.13", "pytest>=9.2.0", "ruff>=0.15.12", "ty>=0.0.65"]
+dev = [
+	"prek>=0.3.13",
+	"pytest>=9.2.0",
+	"ruff>=0.15.12",
+	"tach>=0.35.3",
+	"ty>=0.0.65",
+]
 
 [tool.pytest]
-addopts = ["--import-mode=importlib"]
-testpaths = ["cli/tests", "core/tests"]
+addopts = ["--import-mode=importlib", "-p", "no:tach"]
+testpaths = ["cli/tests", "core/tests", "tests"]

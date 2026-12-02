@@ -10,7 +10,9 @@ APIC
 bestaudio
 BLE
 bsddb
+capfd
 caplog
+charliermarsh
 cls
 ctx
 DDMM
@@ -27,6 +29,7 @@ dunder
 EASYMP
 EDITMSG
 env
+esbenp
 FBT
 fmt
 fn
@@ -39,6 +42,7 @@ INP
 ipynb
 isrc
 mattpocock
+Melin
 melintobias
 noplaylist
 outtmpl
@@ -61,13 +65,16 @@ pyz
 rgx
 RSE
 RUF
+shardulm
 SLF
 startable
 TALB
+tamasfe
 TCOM
 TDAT
 TDRC
 testpaths
+TID
 TPE
 TPOS
 tracknumber
@@ -75,7 +82,9 @@ TRCK
 TRDA
 TSOP
 TYER
+usefixtures
 uvx
+vivaxy
 wayfinder
 wayfinding
 WIP

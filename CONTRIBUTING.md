@@ -59,11 +59,43 @@ prek install --hook-type commit-msg --overwrite
 > uvx prek install --hook-type commit-msg --overwrite
 > ```
 
+The Pyright hook type-checks against the `.venv` environment from step 1, so
+install the Python dependencies before running the hooks.
+
 ## Running tests
 
 Posidon uses [pytest](https://docs.pytest.org/) to test the CLI and core
 workspace members. Each member keeps its tests in its own `tests` directory.
+The root `tests` directory holds tests for repository tooling, such as the
+canary tests that prove Tach still enforces the import boundaries.
 
 ```sh
 uv run pytest
 ```
+
+## Checking import boundaries
+
+[Tach](https://docs.gauge.sh/) checks the
+[import boundaries](docs/core/README.md#import-boundaries) in `tach.toml`. The
+prek hooks run both checks, and you can run them yourself:
+
+```sh
+uv run tach check
+uv run tach check-external
+```
+
+When a check fails, fix the import. Tach's messages suggest running `tach sync`
+or adding packages to `external.exclude`, but both loosen the rules instead of
+fixing the import.
+
+## Continuous integration
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on every pull
+request and on every push to `main`. The workflow installs the locked
+dependencies, runs every prek hook on all files, and runs the tests. The local
+Prettier hook formats only staged files, so the workflow also checks the
+formatting of the files that the change touches, using the hook's file types.
+
+The `main` branch accepts changes only through pull requests whose `Checks` job
+passes, and the rule applies to administrators too. Merge a pull request with a
+merge commit or a squash merge.

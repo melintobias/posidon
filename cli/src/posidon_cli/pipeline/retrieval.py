@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
 from rich import progress
+
+# tach-ignore(#23: yt-dlp moves into a core Retrieval adapter)
 from yt_dlp import YoutubeDL
 
 from posidon_cli.logger import CONSOLE
@@ -46,7 +48,8 @@ class RetrievalStage(PipelineStage):
             )
 
             options = cls.get_ytdlp_options(storage, track)
-            with YoutubeDL(options) as ydl:
+            # yt-dlp's stubs reject plain option dicts; #23 fixes the types.
+            with YoutubeDL(options) as ydl:  # pyright: ignore[reportArgumentType]
                 download_artifact = cls.download_track(ydl, track.url)
                 track.apply_download_artifact(download_artifact)
 
@@ -93,8 +96,10 @@ class RetrievalStage(PipelineStage):
         Raises:
             ValueError: If yt-dlp provides no metadata path.
         """
+        # yt-dlp's stubs reject plain info mappings; #23 fixes the types.
         filepath = info.get("infojson_filename") or ydl.prepare_filename(
-            info, "infojson"
+            info,  # pyright: ignore[reportArgumentType]
+            "infojson",
         )
         if not isinstance(filepath, str) or not filepath:
             raise ValueError("yt-dlp returned no metadata filepath")
@@ -122,7 +127,8 @@ class RetrievalStage(PipelineStage):
         path = Path(path)
         if path.exists():
             return path
-        return Path(ydl.prepare_filename(info, "thumbnail")).with_suffix(
+        # yt-dlp's stubs reject plain info mappings; #23 fixes the types.
+        return Path(ydl.prepare_filename(info, "thumbnail")).with_suffix(  # pyright: ignore[reportArgumentType]
             path.suffix
         )
 
