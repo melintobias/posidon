@@ -1,4 +1,4 @@
-"""Move tagged audio files to the pipeline's output directory."""
+"""Deliver tagged audio files to the pipeline's output directory."""
 
 import logging
 import shutil
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from posidon_cli.pipeline.types import PipelineSharedStorage
 
 
-class MovingStage(PipelineStage):
+class DeliveryStage(PipelineStage):
     """Publish each tagged audio file in the output directory."""
 
     @classmethod
@@ -33,7 +33,7 @@ class MovingStage(PipelineStage):
         tracks = storage.tracks
 
         tracked_tracks = progress.track(
-            tracks, description="Track moving", console=CONSOLE
+            tracks, description="Track delivery", console=CONSOLE
         )
         for index, track in enumerate(tracked_tracks, start=1):
             source = track.artifacts.tmp_media_path
@@ -55,4 +55,4 @@ class MovingStage(PipelineStage):
                 track.url,
             )
 
-        log_stage_completion(logger, logging.INFO, "Track moving completed.")
+        log_stage_completion(logger, logging.INFO, "Track delivery completed.")
