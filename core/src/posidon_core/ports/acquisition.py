@@ -6,9 +6,16 @@ from typing import Protocol, TYPE_CHECKING
 if TYPE_CHECKING:
     from pydantic import AnyUrl
 
-    from posidon_core.models import MediaArtifact
-    from posidon_core.models import MetadataCandidate
-    from posidon_core.models import TrackSource
+    # The core models don't define these types yet; #11 reconciles them.
+    from posidon_core.models import (
+        MediaArtifact,  # pyright: ignore[reportAttributeAccessIssue]
+    )
+    from posidon_core.models import (
+        MetadataCandidate,  # pyright: ignore[reportAttributeAccessIssue]
+    )
+    from posidon_core.models import (
+        TrackSource,  # pyright: ignore[reportAttributeAccessIssue]
+    )
 
 
 class SourceAcquisitionError(RuntimeError):

@@ -1,0 +1,63 @@
+# Runs the repository checks on every pull request and on every push to main.
+# Branch protection on main requires the `Checks` job to pass.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The checks only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          # The Prettier step compares changed files with the base commit.
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      # Uses the pnpm version from `packageManager` in package.json.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # Without FFmpeg, the thumbnail conversion tests skip themselves.
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install --yes ffmpeg
+
+      - name: Install Python dependencies
+        run: uv sync --all-packages --locked
+
+      - name: Install Node.js dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the prek hooks on all files
+        run: uv run prek run --all-files
+
+      - name: Run the tests
+        run: uv run pytest
+
+      # The local Prettier hook formats only staged files, so it checks nothing
+      # here. Check the files this change touches instead, using the hook's
+      # file types.
+      - name: Check the formatting of changed files
+        env:
+          # The pull request's base commit, or the previous tip of main.
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: >-
+          pnpm exec pretty-quick --check --branch "$BASE"
+          --pattern "**/*.{css,scss,htm,html,js,jsx,ts,tsx,json,yml,yaml,md}"

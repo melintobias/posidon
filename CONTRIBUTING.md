@@ -59,6 +59,9 @@ prek install --hook-type commit-msg --overwrite
 > uvx prek install --hook-type commit-msg --overwrite
 > ```
 
+The Pyright hook type-checks against the `.venv` environment from step 1, so
+install the Python dependencies before running the hooks.
+
 ## Running tests
 
 Posidon uses [pytest](https://docs.pytest.org/) to test the CLI and core
@@ -67,3 +70,15 @@ workspace members. Each member keeps its tests in its own `tests` directory.
 ```sh
 uv run pytest
 ```
+
+## Continuous integration
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on every pull
+request and on every push to `main`. The workflow installs the locked
+dependencies, runs every prek hook on all files, and runs the tests. The local
+Prettier hook formats only staged files, so the workflow also checks the
+formatting of the files that the change touches, using the hook's file types.
+
+The `main` branch accepts changes only through pull requests whose `Checks` job
+passes, and the rule applies to administrators too. Merge a pull request with a
+merge commit or a squash merge.

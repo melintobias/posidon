@@ -11,6 +11,7 @@ bestaudio
 BLE
 bsddb
 caplog
+charliermarsh
 cls
 ctx
 delenv
@@ -25,6 +26,7 @@ dunder
 EASYMP
 EDITMSG
 env
+esbenp
 FBT
 fmt
 fn
@@ -37,6 +39,7 @@ INP
 ipynb
 isrc
 mattpocock
+Melin
 melintobias
 noplaylist
 outtmpl
@@ -59,17 +62,21 @@ pyz
 rgx
 RSE
 RUF
+shardulm
 SLF
 startable
 TALB
+tamasfe
 TCOM
 TDRC
 testpaths
+TID
 TPE
 TPOS
 tracknumber
 TRCK
 uvx
+vivaxy
 wayfinder
 wayfinding
 WIP
