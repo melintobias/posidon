@@ -5,6 +5,7 @@ from posidon_cli.options import OutputFormat
 from posidon_cli.options import ThumbnailFormat
 from posidon_cli.pipeline.types import StageOrchestrator
 import pytest
+from rich.text import Text
 from typer.testing import CliRunner
 
 
@@ -82,7 +83,10 @@ def test_cli_rejects_unsupported_thumbnail_format() -> None:
         app, ["--thumbnail-format", "bmp", "--no-prompt"]
     )
 
+    # Typer styles its errors on GitHub Actions, which splits the option name.
+    output = Text.from_ansi(result.output).plain
+
     assert result.exit_code != 0
-    assert "Invalid value" in result.output
-    assert "--thumbnail-format" in result.output
-    assert "bmp" in result.output
+    assert "Invalid value" in output
+    assert "--thumbnail-format" in output
+    assert "bmp" in output
