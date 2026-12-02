@@ -225,22 +225,16 @@ class Mp3TagWriter:
         self._convert(tags)
 
         text_frames = {
-            # track title
-            id3.TIT2: metadata.title,
-            # artists (ordered!)
-            id3.TPE1: list(metadata.artists),
-            # media title, NOT necessarily album
-            id3.TALB: metadata.album,
-            # album artist(s)
-            id3.TPE2: metadata.album_artist,
-            # composers (ordered!)
-            id3.TCOM: list(metadata.composers),
+            id3.TIT2: metadata.title,  # track title
+            id3.TPE1: list(metadata.artists),  # artists (ordered!)
+            id3.TALB: metadata.album,  # media title, NOT necessarily album
+            id3.TPE2: metadata.album_artist,  # album artist(s)
+            id3.TCOM: list(metadata.composers),  # composers (ordered!)
             # track number + total number of tracks in the release
             id3.TRCK: _number_pair(metadata.track_number, metadata.track_total),
             # disc number + total number of disks in the release
             id3.TPOS: _number_pair(metadata.disc_number, metadata.disc_total),
-            # genres (ordered!)
-            id3.TCON: list(metadata.genres),
+            id3.TCON: list(metadata.genres),  # genres (ordered!)
         }
         for frame, value in text_frames.items():
             if value:
