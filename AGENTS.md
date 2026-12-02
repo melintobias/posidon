@@ -15,6 +15,8 @@
 - Read the documentation for the relevant package or subsystem before adding a
   file or choosing its location. Preserve the documented boundaries between
   packages, pipeline stages, adapters, observability, models, ports, and tests.
+  `tach.toml` enforces the import boundaries; see
+  [the core package documentation](docs/core/README.md#import-boundaries).
 - Keep project documentation under `docs/`, except for the existing files at
   the repository root.
 - If documentation, configuration, and implementation disagree, call out the
@@ -59,6 +61,21 @@
 - Report checks that were run and any checks that could not be run.
 - Refuse to merge changes that fail checks or introduce new warnings, unless the
   change is explicitly intended to do so.
+
+## Keep checks strict
+
+- When a check fails, fix the code. Never loosen a check without the user's
+  explicit approval, even when a tool's message suggests it. Loosening a check
+  includes:
+  - adding a `# tach-ignore`, `# noqa`, or `# pyright: ignore` comment;
+  - skipping hooks with `SKIP=` or `--no-verify`;
+  - editing `tach.toml`, `prek.toml`, the CI workflow, or a package's declared
+    dependencies;
+  - running `tach sync` or adding packages to Tach's `external.exclude`.
+- Adding real words to the cspell dictionary is fine.
+- When a fix needs a boundary or check change, stop and ask the user. An
+  approved exception names its tracking issue, for example
+  `# tach-ignore(#11: <reason>)`.
 
 ## Agent skills
 
