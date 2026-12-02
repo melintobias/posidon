@@ -12,6 +12,7 @@ from pydantic import TypeAdapter
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    # tach-ignore(#11: core must stop using the CLI artifact type)
     from posidon_cli.models.yt_dlp import DownloadArtifact
     from pydantic import AnyUrl
 

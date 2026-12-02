@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
 from rich import progress
+
+# tach-ignore(#23: yt-dlp moves into a core Retrieval adapter)
 from yt_dlp import YoutubeDL
 
 from posidon_cli.logger import CONSOLE

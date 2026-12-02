@@ -1,0 +1,81 @@
+# Import boundaries for Posidon, checked by `tach check` and
+# `tach check-external`. docs/core/README.md describes the layers. Loosening
+# any rule here needs the user's explicit approval (see AGENTS.md).
+
+# Package source directories, relative to this file.
+source_roots = ["cli/src", "core/src"]
+# Tests may import whatever they need to verify behavior.
+exclude = ["**/tests", "**/__pycache__"]
+# Imports used only for type checking still tie modules together.
+ignore_type_checking_imports = false
+# Modules must not depend on each other in a cycle.
+forbid_circular_dependencies = true
+# Layers from highest to lowest. A module may import any module in a lower
+# layer, but modules in the same layer need an explicit `depends_on` entry.
+# Imports between the cli and core packages count as third-party imports, so
+# `tach check-external` stops core from importing the CLI: posidon-core
+# doesn't declare posidon-cli as a dependency.
+layers = [
+	"cli",
+	"adapters-and-pipeline",
+	"ports",
+	"metadata-and-observability",
+	"models",
+]
+
+[rules]
+# Every `# tach-ignore(...)` must give a reason that names its tracking issue.
+require_ignore_directive_reasons = "error"
+# An ignore whose import is gone fails, so fixing the issue removes the ignore.
+unused_ignore_directives = "error"
+
+# In every module below, `depends_on_external` lists the third-party packages
+# that the module may import directly.
+
+# The command-line interface composes the core package and may use all of it.
+[[modules]]
+path = "posidon_cli"
+layer = "cli"
+depends_on_external = ["posidon_core", "pydantic", "rich", "typer"]
+
+# Integrations with providers and tools. They implement ports.
+[[modules]]
+path = "posidon_core.adapters"
+layer = "adapters-and-pipeline"
+depends_on = []
+depends_on_external = ["mutagen", "pydantic"]
+
+# Workflow decisions, made through ports and never through adapters.
+[[modules]]
+path = "posidon_core.pipeline"
+layer = "adapters-and-pipeline"
+depends_on = []
+depends_on_external = ["pydantic"]
+
+# Integration contracts that adapters implement.
+[[modules]]
+path = "posidon_core.ports"
+layer = "ports"
+depends_on = []
+depends_on_external = ["pydantic"]
+
+# Metadata normalization and reconciliation policies.
+[[modules]]
+path = "posidon_core.metadata"
+layer = "metadata-and-observability"
+depends_on = []
+depends_on_external = []
+
+# Vocabulary for pipeline events and diagnostics.
+[[modules]]
+path = "posidon_core.observability"
+layer = "metadata-and-observability"
+depends_on = []
+depends_on_external = []
+
+# Shared domain models. They import nothing else from core.
+[[modules]]
+path = "posidon_core.models"
+layer = "models"
+depends_on = []
+depends_on_external = ["pydantic"]
