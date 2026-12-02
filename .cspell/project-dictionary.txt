@@ -16,6 +16,8 @@ capsys
 charliermarsh
 cls
 ctx
+DDMM
+delall
 delenv
 discnumber
 dl
@@ -71,6 +73,7 @@ startable
 TALB
 tamasfe
 TCOM
+TDAT
 TDRC
 testpaths
 TID
@@ -78,6 +81,9 @@ TPE
 TPOS
 tracknumber
 TRCK
+TRDA
+TSOP
+TYER
 usefixtures
 uvx
 vivaxy
