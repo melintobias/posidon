@@ -10,6 +10,7 @@ APIC
 bestaudio
 BLE
 bsddb
+capfd
 caplog
 charliermarsh
 cls
@@ -75,6 +76,7 @@ TPE
 TPOS
 tracknumber
 TRCK
+usefixtures
 uvx
 vivaxy
 wayfinder
