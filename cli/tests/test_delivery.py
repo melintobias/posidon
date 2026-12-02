@@ -1,9 +1,9 @@
-"""Tests for moving tagged audio files into the output directory."""
+"""Tests for delivering tagged audio files to the output directory."""
 
 import logging
 from typing import TYPE_CHECKING
 
-from posidon_cli.pipeline.moving import MovingStage
+from posidon_cli.pipeline.delivery import DeliveryStage
 from posidon_cli.pipeline.types import PipelineSharedStorage
 from posidon_core.models import Track
 from pydantic import AnyUrl
@@ -48,7 +48,7 @@ def test_run_moves_audio_into_output_directory(
         output_directory=output_directory,
     )
 
-    MovingStage.run(storage)
+    DeliveryStage.run(storage)
 
     assert (output_directory / "track.mp3").read_bytes() == AUDIO
     assert not (tmp_path / "downloads" / "track.mp3").exists()
@@ -66,7 +66,7 @@ def test_run_rejects_existing_output_file(tmp_path: Path, track: Track) -> None:
     )
 
     with pytest.raises(FileExistsError):
-        MovingStage.run(storage)
+        DeliveryStage.run(storage)
 
     assert existing.read_bytes() == b"existing audio"
     assert track.artifacts.tmp_media_path is not None
