@@ -1,0 +1,27 @@
+{
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "^(apply_patch|Bash)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$(git rev-parse --show-toplevel)/.agents/hooks/gate.py\" codex",
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "uv run --project \"$(git rev-parse --show-toplevel)\" python \"$(git rev-parse --show-toplevel)/.agents/hooks/stop.py\"",
+						"timeout": 120
+					}
+				]
+			}
+		]
+	}
+}
